@@ -1,4 +1,4 @@
-FROM alpine:3.21
+FROM alpine:3.25
 
 RUN set -x && \
 	echo "==> Upgrading apk and system..."  && \
@@ -9,7 +9,7 @@ RUN set -x && \
 	\
     echo "==> Cleaning up..."  && \
 	rm -rf /tmp/* && \
-	rm -rf /var/cache/apk/* \
+	rm -rf /var/cache/apk/* && \
     \
     echo "==> Adding hosts for convenience..."  && \
 	mkdir -p /etc/ansible /ansible && \
