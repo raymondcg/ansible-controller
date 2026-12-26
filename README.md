@@ -13,7 +13,7 @@ podman build -t necrobraska/ansible-controller .
 
 ## Usage
 
-Password auth is preferred: pass `--ask-pass` (or `-k`) and allocate a TTY (`-it`). No host `.ssh` mount is required. `sshpass` is installed in the image for Ansible password SSH.
+Password auth only: pass `--ask-pass` (or `-k`) and allocate a TTY (`-it`). Do not mount a host `.ssh` directory. `sshpass` and the OpenSSH client are installed in the image for Ansible password SSH.
 
 * Volumes for plays and configuration. Replace `$ARGS` with any arguments
 
@@ -28,5 +28,3 @@ podman run --rm -it -v $PWD/plays:/ansible/playbook -v $PWD/config:/etc/ansible 
 podman run --rm -it -v $PWD/plays:/ansible/playbook -v $PWD/config:/etc/ansible --name ansible-controller necrobraska/ansible-controller ansible-playbook --ask-pass helloworld.yml
 # or: docker run --rm -it -v $PWD/plays:/ansible/playbook -v $PWD/config:/etc/ansible --name ansible-controller necrobraska/ansible-controller ansible-playbook --ask-pass helloworld.yml
 ```
-
-Optional: mount a host `.ssh` directory at `/tmp/.ssh` if you need key-based SSH; the entrypoint copies it to `/root/.ssh` when present.
